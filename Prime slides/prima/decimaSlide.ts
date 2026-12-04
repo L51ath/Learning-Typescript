@@ -118,7 +118,12 @@ function analizzaVendite(negozio:Negozio):[number,string]{
         
 }
 
+<<<<<<< HEAD
 
+=======
+console.log(analizzaVendite({ quaderno:{prezzo: 3, vendite: [2, 4]},  penna:{prezzo: 2, vendite: [5, 3, 1]},
+ gomma:{prezzo: 1, vendite: [1, 2, 0]} }))
+>>>>>>> 06f0482a9f0792e716b637175018cb61d959391c
 
 
 
