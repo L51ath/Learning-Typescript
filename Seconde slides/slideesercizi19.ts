@@ -91,3 +91,113 @@ function sommeProgressive(a:number[]):number[]{
     t1 = t+t1
     return [t].concat(sommeProgressive([t1,...r]))
 }
+
+/*Scrivere ordinaParole(a: string[]): string[] che restituisca una copia di a 
+ordinata per lunghezza crescente e, a parità di lunghezza, in ordine alfabetico. a 
+non deve essere modificato.
+Suggerimento: definire comparaParole(a: string, b: string): number; le 
+stringhe si confrontano con < e >*/
+function ordinaParole(a:string[]):string[]{
+    let c:string[] = []
+    for(let i:number=0;i<a.length;i++){
+        c[i] = a[i]
+    }
+    return c.sort(confronta)
+}
+//funzione ausiliaria per sort
+function confronta(a:string,b:string):number{
+    if(a.length!==b.length){
+        return a.length-b.length
+    } else if(a<b){
+        return -1
+    } else if(b<a) {
+        return 1
+    } else {
+        return 0
+    }
+}
+
+
+
+/*type Studente = { nome: string, media: number }. Scrivere 
+classifica(s: Studente[]): Studente[] che restituisca una copia di s 
+ordinata per media decrescente e, a parità di media, per nome in ordine 
+alfabetico.*/
+type Studente = {nome:string,media:number}
+function classifica(s:Studente[]):Studente[]{
+    return [...s].sort(confronto1)
+}
+//funzione ausiliaria di confronto per sort
+function confronto1(a:Studente,b:Studente):number{
+    if(a.media!==b.media){
+        return b.media-a.media
+    } else if(a.nome<b.nome){
+        return -1
+    } else if(b.nome<a.nome){
+        return 1
+    } else {
+        return 0
+    }
+}
+
+
+/*Scrivere mediana(a: number[]): number (a non vuoto) che restituisca 
+l’elemento centrale di a ordinato; se gli elementi sono in numero pari, la media dei 
+due centrali. a non deve essere modificato.*/
+function mediana(a:number[]):number{
+    let c:number[] = [...a].sort(confronto2)
+    if(c.length%2!==0){
+        return c[Math.floor(c.length/2)]
+    } else {
+        return (c[c.length/2]+c[c.length/2 - 1])/2
+    }
+
+}
+//funzione confronto ausiliaria
+function confronto2(a:number,b:number):number{
+    return a-b
+}
+
+
+
+/*Scrivere selectionSortInPlace(a: number[]): void che ordini a 
+modificandolo, senza ricorsione e senza creare altri array: per ogni posizione i, si 
+cerca il minimo fra a[i], …, a[a.length-1] e lo si scambia con a[i].
+Suggerimento: lo scambio si scrive [a[i], a[m]] = [a[m], a[i]]*/
+function selectionSortInPlace(a:number[]):void{
+    for(let k:number=0;k<a.length;k++){
+        let min:number = k
+        for(let j:number=k+1;j<a.length;j++){
+            if(a[min]>a[j]){
+                min = j
+            }    
+        }
+        [a[k],a[min]] = [a[min],a[k]]
+    }
+}
+
+
+
+
+/*Scrivere insertionSort(a: number[]): number[] che costruisca un nuovo 
+array r, inizialmente vuoto, inserendo gli elementi di a uno alla volta nella 
+posizione giusta: così r resta sempre ordinato.*/
+function insertionSort(a:number[],c:number[] = []):number[]{
+    if(a.length===0){
+        return c
+    }
+    let [t,...r] = a
+    for(let i:number = 0;i<c.length;i++){
+        if(c[i]>=t){
+            return insertionSort(r,[...c.slice(0,i),t,...c.slice(i,c.length)])
+        } 
+    }
+    return insertionSort(r,[...c,t])
+}
+    
+
+
+/*Scrivere mergeSortStringhe(a: string[]): string[] che ordini un array di 
+stringhe per lunghezza crescente con il merge sort, usando nel merge la funzione 
+comparaLen vista a lezione. A parità di lunghezza va mantenuto l’ordine di 
+partenza (ordinamento stabile)*/

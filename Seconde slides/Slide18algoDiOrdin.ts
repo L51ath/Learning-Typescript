@@ -141,3 +141,58 @@ function quickSort(a:number[]):number[]{
     }
     return [...quickSort(piccoli),pivot,...quickSort(grandi)]
 }
+
+
+
+
+
+
+//RADIX SORT
+//radix iterativo
+function radixSort(a:number[]):number[]{
+    let max:number = -Infinity
+    //trovo il massimo per capire quanti passaggi farà il ciclo esterno
+    for(let i:number = 0;i<a.length;i++){
+        if(a[i]>max){
+            max = a[i]
+        }
+    }
+    let Ngrande=String(max).length
+    let c:number[] = a
+    for(let j:number=0;j<Ngrande;j++){
+        let g:number[][] = [[],[],[],[],[],[],[],[],[],[]]
+        for(let i:number = 0;i<c.length;i++){
+            let n:number = Math.floor((c[i]/10**j))%10
+            g[n].push(c[i])
+        }
+        let h:number[] = []
+        c = h.concat(...g)
+    }
+    return c
+}
+//versione ricorsiva
+//funzione ausiliara max
+function Max(a:number[]):number{
+    let Max:number = -Infinity
+    for(let i:number=0;i<a.length;i++){
+        if(Max<a[i]){
+            Max = a[i]
+        }
+    }
+    return Max
+}
+function radixSortRec(a:number[],digit:number=0,massimo:number=Max(a)):number[]{
+    let b:number[][] = [[],[],[],[],[],[],[],[],[],[]]
+    if(digit===String(massimo).length){
+        return a
+    }
+    for(let i:number=0;i<a.length;i++){
+        let n:number = Math.floor(a[i]/10**digit)%10
+        b[n].push(a[i])
+    }
+    let vuoto:number[] = []
+    a = vuoto.concat(...b)
+    return radixSortRec(a,digit+1,massimo)
+}
+
+
